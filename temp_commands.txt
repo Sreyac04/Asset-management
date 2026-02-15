@@ -1,0 +1,4 @@
+$b = \App\Models\Asset\AssetBrand::where('name', 'LIKE', '%Dell%')->first();
+$c = \App\Models\Asset\AssetCategory::where('name', 'LIKE', '%Laptop%')->first();
+if($b && $c) { $b->categories()->syncWithoutDetaching([$c->id]); echo "Linked: " . $b->name . " to " . $c->name; } else { echo "Missing Data: " . (!$b ? "Brand " : "") . (!$c ? "Category" : ""); }
+exit
